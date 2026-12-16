@@ -337,8 +337,78 @@
         { t: 'Bah, esas cosas del ambiente son una tontería moderna.', m: 'bad', r: 'No opinamos igual.', fb: 'El respeto y la igualdad no son una moda: son derechos laborales. Restarles importancia es un punto en contra serio.' },
       ],
     },
+    {
+      q: 'Aquí nos regimos por el convenio colectivo del sector. ¿Sabes qué papel juega un convenio?',
+      opts: [
+        { t: 'Sí: fija condiciones mínimas (salario, jornada, vacaciones) que mejoran la ley, y mi contrato no puede empeorarlas. Me parece una garantía.', m: 'good', r: 'Exacto, lo tienes clarísimo.', fb: 'Correcto: el convenio mejora la ley y el contrato no puede ir por debajo (principio de norma mínima).' },
+        { t: 'Me suena que marca el salario y poco más.', m: 'neutral', r: 'Marca bastante más.', fb: 'El convenio fija salario, jornada, vacaciones, categorías… siempre mejorando la ley, nunca empeorándola.' },
+        { t: 'Ni idea, esas cosas me las salto.', m: 'bad', r: 'Pues conviene mirarlo.', fb: 'El convenio define tus condiciones mínimas: ignorarlo es ignorar tus propios derechos.' },
+      ],
+    },
+    {
+      q: 'Como técnico pasarás tiempo en el CPD. ¿Te tomas en serio la prevención de riesgos laborales?',
+      opts: [
+        { t: 'Totalmente. Usaré los EPI que haga falta, seguiré las normas del CPD y avisaré de cualquier riesgo que vea. La seguridad es lo primero.', m: 'good', r: 'Así da gusto.', fb: 'Gran respuesta: la empresa debe darte formación y medios en PRL, y tú cumplir y colaborar. Es un derecho y un deber.' },
+        { t: 'Sí, bueno, lo normal.', m: 'neutral', r: 'Ya.', fb: 'La prevención no es «lo normal» sin más: es formación, EPI y avisar de riesgos. Mostrarlo suma.' },
+        { t: 'Bah, esas cosas de la seguridad son para quejicas.', m: 'bad', r: 'Eso aquí no cuela.', fb: 'Restar importancia a la prevención es grave: la PRL protege tu salud y es obligación legal de todos.' },
+      ],
+    },
+    {
+      q: 'Imagina que dentro de un tiempo decides irte a otra empresa. ¿Cómo lo harías?',
+      opts: [
+        { t: 'Avisaría con el preaviso que marque el convenio (suelen ser 15 días) y dejaría todo ordenado para el relevo. Las cosas, bien hechas.', m: 'good', r: 'Muy profesional.', fb: 'Impecable: al dimitir hay que respetar el preaviso del convenio y hacer una buena transición.' },
+        { t: 'Pues avisaría unos días antes, supongo.', m: 'neutral', r: 'Algo así.', fb: 'Correcto en la idea; conviene saber que el preaviso suele ser de 15 días según convenio.' },
+        { t: 'No avisaría; un día dejaría de venir y listo.', m: 'bad', r: 'Eso trae consecuencias.', fb: 'Marcharte sin preaviso puede costarte un descuento en el finiquito y te cierra puertas para el futuro.' },
+      ],
+    },
+    {
+      q: 'El salario se reparte en doce mensualidades más dos pagas extra. ¿Lo tienes claro?',
+      opts: [
+        { t: 'Sí. Las dos pagas extra se devengan a lo largo del año; también se pueden prorratear en las doce nóminas. Me parece bien.', m: 'good', r: 'Correcto del todo.', fb: 'Bien: al menos dos pagas extra al año, que pueden ir aparte o prorrateadas mes a mes.' },
+        { t: 'Más o menos; sé que hay pagas extra.', m: 'neutral', r: 'Eso es.', fb: 'Como mínimo dos pagas extra al año, que puedes cobrar aparte o prorrateadas en las mensualidades.' },
+        { t: '¿Pagas extra? Eso es un regalo de la empresa, ¿no?', m: 'bad', r: 'No, no es un regalo.', fb: 'Las pagas extra no son un regalo: son parte de tu salario y un derecho fijado por ley y convenio.' },
+      ],
+    },
+    {
+      q: 'Te entregaremos el contrato por escrito. ¿Sabes si eso es obligatorio?',
+      opts: [
+        { t: 'Sé que muchos contratos deben ser por escrito (temporales, formativos, a tiempo parcial…) y que siempre puedo pedir mi copia. Mejor por escrito.', m: 'good', r: 'Muy bien visto.', fb: 'Correcto: aunque alguno puede ser verbal, la mayoría deben constar por escrito, y tienes derecho a tu copia.' },
+        { t: 'Supongo que sí, siempre se firma algo.', m: 'neutral', r: 'Normalmente sí.', fb: 'En general sí: muchos contratos son obligatoriamente por escrito, y tienes derecho a una copia firmada.' },
+        { t: 'Con un apretón de manos me vale, no hace falta papel.', m: 'bad', r: 'Mejor que conste.', fb: 'Sin contrato por escrito quedas desprotegido. Exige siempre tu copia firmada.' },
+      ],
+    },
+    {
+      q: 'La jornada es de 40 horas semanales de media, y fichamos la entrada y la salida. ¿Te parece bien lo de fichar?',
+      opts: [
+        { t: 'Sí. El registro horario es obligatorio y además me protege: deja constancia de mis horas y de las extra si las hago.', m: 'good', r: 'Lo ves como lo que es.', fb: 'Correcto: el registro de jornada es obligatorio (art. 34 ET) y te protege frente a horas no pagadas.' },
+        { t: 'Bueno, si hay que fichar, se ficha.', m: 'neutral', r: 'De acuerdo.', fb: 'Fichar no es un control sin más: el registro horario es obligatorio y te sirve de prueba de tus horas.' },
+        { t: 'Fichar es una vigilancia absurda, yo paso de eso.', m: 'bad', r: 'Es obligatorio, eh.', fb: 'El registro horario es obligatorio por ley y, sobre todo, te protege a ti. Negarte no es una opción.' },
+      ],
+    },
+    {
+      q: 'En esta empresa se cobra lo mismo por un trabajo de igual valor, sin importar quién lo haga. ¿Qué te parece?',
+      opts: [
+        { t: 'Me parece lo justo, y además es la ley: a igual trabajo, igual salario. Es de las cosas que valoro de una empresa.', m: 'good', r: 'Nos vamos a entender.', fb: 'Correcto: la igualdad retributiva por un trabajo de igual valor es un derecho. Valorarlo dice mucho de ti.' },
+        { t: 'Bien, mientras a mí me paguen lo acordado…', m: 'neutral', r: 'Ya.', fb: 'Lo tuyo importa, y la igualdad salarial también: es un derecho de toda la plantilla.' },
+        { t: 'Ya, aunque hay trabajos que deberían pagarse distinto según quién los haga…', m: 'bad', r: 'No, eso es discriminar.', fb: 'Pagar distinto por quién hace el trabajo (y no por el trabajo en sí) es discriminación, y es ilegal.' },
+      ],
+    },
   ];
   const MID_N = 10;
+  let HR_BAG = [];
+  function hrPick(n) {
+    const chosen = [];
+    const used = new Set();
+    let guard = 0;
+    while (chosen.length < n && guard++ < 999) {
+      if (HR_BAG.length === 0) HR_BAG = shuffle(HR_MID.map((_, k) => k)).filter((k) => !used.has(k));
+      const k = HR_BAG.shift();
+      if (k == null || used.has(k)) continue;
+      used.add(k);
+      chosen.push(HR_MID[k]);
+    }
+    return chosen;
+  }
   const HR_CAP = { ask: 'Marta te escucha…', good: '😊 Le has caído bien', neutral: '😐 Lo va anotando', bad: '😕 No le ha convencido' };
   const HR_RECAP =
     '<p class="hr-recap"><b>Los 4 contratos de la España de hoy:</b> Indefinido (fijo; incluye el fijo-discontinuo) · Temporal (por circunstancias de la producción o de sustitución) · Formativos (en alternancia o de práctica profesional). El de obra o servicio ya no existe.</p>';
@@ -379,7 +449,7 @@
         i = 0;
         score = 0;
         answered = false;
-        qs = [HR_OPEN].concat(shuffle(HR_MID).slice(0, MID_N), HR_CLOSE);
+        qs = [HR_OPEN].concat(hrPick(MID_N), HR_CLOSE);
         root.innerHTML =
           '<div class="game-hr">' +
           '<div class="pips" id="hrPips"></div>' +
