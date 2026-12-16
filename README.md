@@ -21,7 +21,7 @@ y un **minitest**, y un **juego** distinto:
 | 3 · Evaluar y prevenir los riesgos | 🎯 **Matriz de riesgos**: probabilidad × consecuencias (método INSST) y orden de actuación |
 | 4 · Señalización de seguridad | 🚸 **Señales de seguridad**: 17 señales reglamentarias dibujadas (RD 485/1997): di qué tipo son y qué significan, o elige la que pondrías en cada sitio del CPD |
 | 5 · Gestión de la prevención y emergencias | 🚑 **Emergencia**: decisiones Proteger-Avisar-Socorrer en cuatro casos (electrocución, fuego en el SAI, caída, corte) |
-| 6 · El contrato de trabajo | 📜 **¿Qué contrato es?**: modalidades tras la reforma de 2021 · 👩‍💼 **La entrevista**: llama a la puerta de RRHH y haz el roleplay de contratación; la cara de la entrevistadora reacciona (amistosa, neutral o negativa) a tus 8 respuestas y, si lo bordas, te ofrecen el contrato indefinido |
+| 6 · El contrato de trabajo | 📜 **¿Qué contrato es?**: modalidades tras la reforma de 2021 · 👩‍💼 **La entrevista**: llama a la puerta de RRHH y haz el roleplay de contratación; la cara de la entrevistadora reacciona (amistosa, neutral o negativa) a cada respuesta. 12 preguntas por partida sacadas al azar de un banco de 16, así que cambia cada vez; si lo bordas, te ofrecen el contrato indefinido |
 | 7 · Jornada, descansos y permisos | 🗓️ **El cuadrante**: monta turnos legales para cubrir el CPD · ⚖️ **¿Legal o ilegal?** |
 | 8 · Salario, nómina y Seguridad Social | 💶 **Tu nómina**: rellena bases, cotizaciones, IRPF y líquido |
 | 9 · Cambios y fin del contrato | 🧮 **Fin de contrato**: indemnización y finiquito |

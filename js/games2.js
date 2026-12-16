@@ -192,15 +192,23 @@
     '<circle cx="146" cy="186" r="7" fill="#ffd24d" stroke="#8a6a1e" stroke-width="2"/>' +
     '</svg>';
 
-  const HR_QS = [
-    {
-      q: 'Pasa, siéntate. ¿Qué tal el viaje? Bueno, vamos al grano: cuéntame, ¿qué te llamó de esta oferta?',
-      opts: [
-        { t: 'Gracias. Me llamó que es un equipo de sistemas donde podría empezar y crecer; justo lo que buscaba.', m: 'good', r: 'Me gusta, se nota que te lo has mirado.', fb: 'Transmites interés real por este puesto, no por un trabajo cualquiera: es lo primero que valora quien entrevista.' },
-        { t: 'Pues… que estabais contratando y me venía bien.', m: 'neutral', r: 'Ya, entiendo.', fb: 'Es sincero, pero suena a «cualquier empleo». Un motivo concreto habría sumado puntos.' },
-        { t: 'La verdad, he echado el currículum a tantos sitios que no recuerdo bien el vuestro.', m: 'bad', r: 'Vaya… tomo nota.', fb: 'Reconocer que no sabes a qué empresa has venido deja muy mala impresión. Llega siempre con la oferta repasada.' },
-      ],
-    },
+  const HR_OPEN = {
+    q: 'Pasa, siéntate. ¿Qué tal el viaje? Bueno, vamos al grano: cuéntame, ¿qué te llamó de esta oferta?',
+    opts: [
+      { t: 'Gracias. Me llamó que es un equipo de sistemas donde podría empezar y crecer; justo lo que buscaba.', m: 'good', r: 'Me gusta, se nota que te lo has mirado.', fb: 'Transmites interés real por este puesto, no por un trabajo cualquiera: es lo primero que valora quien entrevista.' },
+      { t: 'Pues… que estabais contratando y me venía bien.', m: 'neutral', r: 'Ya, entiendo.', fb: 'Es sincero, pero suena a «cualquier empleo». Un motivo concreto habría sumado puntos.' },
+      { t: 'La verdad, he echado el currículum a tantos sitios que no recuerdo bien el vuestro.', m: 'bad', r: 'Vaya… tomo nota.', fb: 'Reconocer que no sabes a qué empresa has venido deja muy mala impresión. Llega siempre con la oferta repasada.' },
+    ],
+  };
+  const HR_CLOSE = {
+    q: 'Pues por mi parte, hemos terminado. ¿Tienes tú alguna pregunta para mí?',
+    opts: [
+      { t: 'Sí, me gustaría saber cómo es el equipo y qué esperaríais de mí en los primeros meses. Gracias por tu tiempo.', m: 'good', r: 'Buena pregunta. Te llamaremos pronto.', fb: 'Cerrar con una pregunta por el equipo y las expectativas demuestra interés y madurez. Gran final de entrevista.' },
+      { t: 'No, creo que me lo has explicado todo.', m: 'neutral', r: 'Perfecto, gracias.', fb: 'No está mal, pero una pregunta al final deja mejor sabor y demuestra interés.' },
+      { t: 'Solo una: ¿cuántos días de vacaciones tengo y cuándo cae el primer puente largo?', m: 'bad', r: 'Vaya, vamos rápido con las vacaciones…', fb: 'Preguntar solo por vacaciones nada más empezar transmite las prioridades equivocadas. Guárdalo para más adelante.' },
+    ],
+  };
+  const HR_MID = [
     {
       q: 'Te cuento cómo sería tu incorporación. Es un puesto para quedarte: contrato indefinido a jornada completa, con su periodo de prueba al principio.',
       opts: [
@@ -250,14 +258,87 @@
       ],
     },
     {
-      q: 'Pues por mi parte, hemos terminado. ¿Tienes tú alguna pregunta para mí?',
+      q: 'Hablemos de números. El salario es el que marca nuestro convenio para tu categoría. ¿Lo ves bien?',
       opts: [
-        { t: 'Sí, me gustaría saber cómo es el equipo y qué esperaríais de mí en los primeros meses. Gracias por tu tiempo.', m: 'good', r: 'Buena pregunta. Te llamaremos pronto.', fb: 'Cerrar con una pregunta por el equipo y las expectativas demuestra interés y madurez. Gran final de entrevista.' },
-        { t: 'No, creo que me lo has explicado todo.', m: 'neutral', r: 'Perfecto, gracias.', fb: 'No está mal, pero una pregunta al final deja mejor sabor y demuestra interés.' },
-        { t: 'Solo una: ¿cuántos días de vacaciones tengo y cuándo cae el primer puente largo?', m: 'bad', r: 'Vaya, vamos rápido con las vacaciones…', fb: 'Preguntar solo por vacaciones nada más empezar transmite las prioridades equivocadas. Guárdalo para más adelante.' },
+        { t: 'Me parece correcto. Sé que el convenio fija un mínimo y que por encima siempre se puede hablar; de momento me encaja.', m: 'good', r: 'Me gusta, lo planteas bien.', fb: 'Bien: el convenio marca el salario mínimo de tu categoría y no puede empeorar la ley. Negociar al alza con educación es legítimo.' },
+        { t: 'Bueno, lo que paguéis estará bien.', m: 'neutral', r: 'De acuerdo.', fb: 'Aceptar vale, pero conviene saber que el convenio marca un mínimo por debajo del cual no pueden pagarte.' },
+        { t: '¿Solo eso? Pagáis poco; algo tendremos que apañar en negro.', m: 'bad', r: 'Eso no va a pasar aquí.', fb: 'Ni cobrar en negro ni despreciar el salario de convenio: lo primero es ilegal y lo segundo da muy mala imagen.' },
+      ],
+    },
+    {
+      q: 'Tendrás 30 días naturales de vacaciones al año, como mínimo. ¿Te suena bien?',
+      opts: [
+        { t: 'Sí. Sé que 30 días naturales es el mínimo legal y que el convenio puede mejorarlo. Me parece estupendo.', m: 'good', r: 'Exacto, lo tienes claro.', fb: 'Correcto: el Estatuto fija 30 días naturales mínimos; el convenio solo puede mejorarlos, nunca recortarlos.' },
+        { t: 'Vale, no estaba seguro de cuántos días tocaban.', m: 'neutral', r: 'Pues ya lo sabes.', fb: 'Apúntatelo: 30 días naturales al año como mínimo, y no se cambian por dinero salvo en el finiquito.' },
+        { t: '¿Solo 30? Yo de entrada pediría bastantes más.', m: 'bad', r: 'Empezamos pidiendo vacaciones…', fb: 'Son el mínimo legal y están bien; exigir más nada más llegar da una imagen de prioridades equivocadas.' },
+      ],
+    },
+    {
+      q: 'Nos gusta la gente con ganas de seguir formándose; tenemos incluso contratos de formación en alternancia para quien compagina trabajo y estudios. ¿Te interesa formarte?',
+      opts: [
+        { t: 'Mucho. Sé que el de formación en alternancia combina trabajo y estudio relacionado, con un tutor. Me encantaría seguir aprendiendo.', m: 'good', r: 'Perfecto, esa actitud suma.', fb: 'Muy bien: la formación en alternancia es el contrato formativo que compagina empleo y estudios relacionados con el puesto.' },
+        { t: 'Si hace falta formarse, me formo.', m: 'neutral', r: 'Se agradece.', fb: 'Buena disposición; recuerda que el contrato de formación en alternancia es justo para eso: trabajar y estudiar a la vez.' },
+        { t: 'No, yo ya acabé de estudiar; de cursos, nada.', m: 'bad', r: 'Vaya, en este sector hay que reciclarse.', fb: 'En sistemas la tecnología cambia sin parar: cerrarte a formarte es un punto en contra en casi cualquier entrevista.' },
+      ],
+    },
+    {
+      q: 'Como acabas de titularte, encajarías en un contrato para la obtención de la práctica profesional. ¿Sabes qué supone?',
+      opts: [
+        { t: 'Sí: es el formativo para estrenar el título, dentro de los 3 años desde que lo saqué. Buena forma de coger experiencia.', m: 'good', r: 'Correcto, muy bien explicado.', fb: 'Eso es: la práctica profesional es para titulados recientes (menos de 3 años), para adquirir experiencia acorde a su titulación.' },
+        { t: 'Me suena, pero no lo tengo del todo claro.', m: 'neutral', r: 'Te lo explico sin problema.', fb: 'Es un contrato formativo para estrenar el título (3 años desde obtenerlo), de 6 meses a 1 año. Conviene conocerlo.' },
+        { t: '¿Formativo? Eso es una excusa para pagarme menos.', m: 'bad', r: 'No es así como lo vemos.', fb: 'Sí cobra algo menos, pero es legal y pensado para ganar experiencia real con tu título; verlo solo como un abuso da mala imagen.' },
+      ],
+    },
+    {
+      q: 'Por cierto, una duda rápida de contratos: ¿sabes qué pasa si a alguien le encadenan contratos temporales mucho tiempo?',
+      opts: [
+        { t: 'Sí: más de 18 meses trabajados en un periodo de 24 con temporales, y esa persona pasa a ser fija.', m: 'good', r: 'Perfecto, controlas.', fb: 'Correcto: encadenar temporales más de 18 meses en 24 convierte a la persona en indefinida. Es una garantía contra el abuso.' },
+        { t: 'Algo de que te acaban haciendo fijo, ¿no?', m: 'neutral', r: 'Por ahí van los tiros.', fb: 'Así es: superados 18 meses en 24 encadenando temporales, pasas a fijo. Bueno saberlo para defenderte.' },
+        { t: 'Ni idea, y tampoco me preocupa.', m: 'bad', r: 'Pues debería interesarte.', fb: 'Es un derecho tuyo importante: conocerlo te protege de que te tengan en temporales eternos.' },
+      ],
+    },
+    {
+      q: 'El CPD a veces da sustos a deshora y hay semanas de mucha presión. ¿Cómo sueles reaccionar cuando se complica?',
+      opts: [
+        { t: 'Priorizo lo urgente, aviso si algo se me escapa y pido ayuda al equipo. Intento mantener la calma.', m: 'good', r: 'Justo lo que buscamos.', fb: 'Gran respuesta: priorizar, comunicar y apoyarte en el equipo es exactamente lo que se valora en soporte y sistemas.' },
+        { t: 'Pues lo intento llevar como buenamente puedo.', m: 'neutral', r: 'Ya veo.', fb: 'Vale, pero concreta: prioridad, avisar y pedir ayuda suena mucho mejor que «como pueda».' },
+        { t: 'Me pongo de mala leche y que lo solucione otro.', m: 'bad', r: 'Mmm, eso no encaja en un equipo.', fb: 'Perder las formas y escurrir el bulto bajo presión es justo lo contrario de lo que necesita un equipo de sistemas.' },
+      ],
+    },
+    {
+      q: 'Parte del puesto permite teletrabajar algunos días. ¿Cómo lo ves?',
+      opts: [
+        { t: 'Muy bien. Sé que el teletrabajo se acuerda por escrito y la empresa pone los medios; cumpliría igual que en la oficina.', m: 'good', r: 'Me gusta que lo tengas claro.', fb: 'Correcto: el teletrabajo regular se pacta por escrito y la empresa aporta medios y compensa gastos. No es trabajar «menos».' },
+        { t: 'Me da igual, presencial o en casa.', m: 'neutral', r: 'De acuerdo.', fb: 'Flexibilidad bien; recuerda que el teletrabajo tiene sus reglas (acuerdo por escrito, medios de la empresa).' },
+        { t: 'Genial, así desde casa trabajo a medio gas.', m: 'bad', r: 'No es esa la idea…', fb: 'El teletrabajo exige el mismo rendimiento que en la oficina. Plantearlo como escaquearte da muy mala impresión.' },
+      ],
+    },
+    {
+      q: 'Si más adelante tuviéramos que cambiarte el turno o algunas funciones, ¿cómo lo llevarías?',
+      opts: [
+        { t: 'Entiendo que un cambio importante hay que justificarlo y avisarlo con tiempo. Dentro de eso, soy flexible.', m: 'good', r: 'Razonable, me gusta.', fb: 'Bien: una modificación sustancial (horario, funciones…) requiere causa y preaviso. Mostrarte flexible dentro de la ley suma.' },
+        { t: 'Lo que mande la empresa, supongo.', m: 'neutral', r: 'Ya.', fb: 'Flexible está bien, pero conviene saber que un cambio sustancial no es libre: necesita causa y preaviso.' },
+        { t: 'Ni hablar, lo que firmo es lo que hay para siempre.', m: 'bad', r: 'La cosa no es tan rígida.', fb: 'Defender tu contrato es legítimo, pero negarte a todo cambio desde el inicio transmite rigidez; la ley permite modificaciones justificadas.' },
+      ],
+    },
+    {
+      q: 'Una más: si te pones enfermo y no puedes venir, ¿sabes qué hay que hacer?',
+      opts: [
+        { t: 'Sí: avisar cuanto antes y presentar el parte de baja. El contrato se suspende, pero conservo mi puesto.', m: 'good', r: 'Perfecto, lo tienes claro.', fb: 'Correcto: en una baja por incapacidad temporal el contrato se suspende y conservas el puesto. Avisar y presentar el parte es clave.' },
+        { t: 'Pues avisar y poco más, imagino.', m: 'neutral', r: 'Más o menos.', fb: 'Avisar sí, y además presentar el parte de baja. Tranquilo: durante la baja conservas tu puesto.' },
+        { t: 'Vendría igual malo, no quiero que penséis que falto.', m: 'bad', r: 'No, mejor no.', fb: 'Venir enfermo no ayuda a nadie y puede empeorar las cosas. Lo correcto es avisar y presentar la baja; es un derecho tuyo.' },
+      ],
+    },
+    {
+      q: 'En el equipo cuidamos mucho el buen ambiente y el respeto entre compañeros. ¿Qué opinas de eso?',
+      opts: [
+        { t: 'Me parece fundamental. Un trato respetuoso y de igualdad hace que se trabaje mejor, y cuenta conmigo para cuidarlo.', m: 'good', r: 'Nos entenderemos bien.', fb: 'Gran respuesta: el respeto y la igualdad en el trabajo son un derecho y una obligación de todos; valorarlo dice mucho de ti.' },
+        { t: 'Bien, mientras me dejen hacer mi trabajo, yo a lo mío.', m: 'neutral', r: 'Ya.', fb: 'El buen ambiente es cosa de todos; «yo a lo mío» es correcto, pero implicarte en el respeto del equipo suma más.' },
+        { t: 'Bah, esas cosas del ambiente son una tontería moderna.', m: 'bad', r: 'No opinamos igual.', fb: 'El respeto y la igualdad no son una moda: son derechos laborales. Restarles importancia es un punto en contra serio.' },
       ],
     },
   ];
+  const MID_N = 10;
   const HR_CAP = { ask: 'Marta te escucha…', good: '😊 Le has caído bien', neutral: '😐 Lo va anotando', bad: '😕 No le ha convencido' };
   const HR_RECAP =
     '<p class="hr-recap"><b>Los 4 contratos de la España de hoy:</b> Indefinido (fijo; incluye el fijo-discontinuo) · Temporal (por circunstancias de la producción o de sustitución) · Formativos (en alternancia o de práctica profesional). El de obra o servicio ya no existe.</p>';
@@ -271,6 +352,7 @@
       let score = 0;
       let answered = false;
       let curOpts = [];
+      let qs = [];
       let timer = null;
       let faceEl, bubbleEl, moodEl, dlgEl, pipsEl;
 
@@ -289,7 +371,7 @@
           `<div class="hr-door" id="hrDoor">${HR_DOOR}</div>` +
           '<button type="button" class="btn primary big" data-knock>🚪 Llamar a la puerta</button>' +
           '</div>';
-        api.say('Llama a la puerta y entra con seguridad. Son 8 preguntas fáciles.', '');
+        api.say('Llama a la puerta y entra con seguridad. Es una entrevista de verdad, con preguntas fáciles.', '');
       }
 
       function play() {
@@ -297,6 +379,7 @@
         i = 0;
         score = 0;
         answered = false;
+        qs = [HR_OPEN].concat(shuffle(HR_MID).slice(0, MID_N), HR_CLOSE);
         root.innerHTML =
           '<div class="game-hr">' +
           '<div class="pips" id="hrPips"></div>' +
@@ -323,13 +406,13 @@
 
       function drawQ() {
         answered = false;
-        const q = HR_QS[i];
+        const q = qs[i];
         curOpts = shuffle(q.opts);
-        pipsEl.innerHTML = HR_QS.map((x, k) => `<i class="${k < i ? 'ok' : k === i ? 'now' : ''}"></i>`).join('');
+        pipsEl.innerHTML = qs.map((x, k) => `<i class="${k < i ? 'ok' : k === i ? 'now' : ''}"></i>`).join('');
         setFace('neutral', HR_CAP.ask);
         bubbleEl.textContent = 'Marta: ' + q.q;
         dlgEl.innerHTML =
-          `<p class="hr-turn">Pregunta ${i + 1} de ${HR_QS.length} · ¿qué respondes?</p>` +
+          `<p class="hr-turn">Pregunta ${i + 1} de ${qs.length} · ¿qué respondes?</p>` +
           '<div class="opts">' +
           curOpts.map((o, j) => `<button type="button" class="opt" data-pick="${j}">${esc(o.t)}</button>`).join('') +
           '</div>';
@@ -353,22 +436,24 @@
         dlgEl.appendChild(fb);
         const nav = document.createElement('div');
         nav.className = 'hr-nav';
-        nav.innerHTML = `<button type="button" class="btn primary" data-next>${i + 1 < HR_QS.length ? 'Siguiente →' : 'Ver el resultado →'}</button>`;
+        nav.innerHTML = `<button type="button" class="btn primary" data-next>${i + 1 < qs.length ? 'Siguiente →' : 'Ver el resultado →'}</button>`;
         dlgEl.appendChild(nav);
       }
 
       function end() {
         clearTimer();
-        const max = HR_QS.length * 2;
+        const max = qs.length * 2;
         const pct = Math.round((score / max) * 100);
+        const greatCut = Math.round(max * 0.8);
+        const midCut = Math.round(max * 0.5);
         let mood, title, body;
-        if (score >= 14) {
+        if (score >= greatCut) {
           mood = 'good';
           title = '🎉 ¡Te hacen la oferta: contrato indefinido!';
           body = 'Marta te da la mano: encajas en el equipo y te ofrece un <b>contrato indefinido</b> a jornada completa. Has llevado la entrevista con soltura y conociendo tus derechos.';
           api.award('entrevista');
           api.confetti(120);
-        } else if (score >= 9) {
+        } else if (score >= midCut) {
           mood = 'neutral';
           title = 'Buena entrevista, pero con dudas';
           body = 'Marta ve potencial y te ofrecería empezar con un <b>temporal por circunstancias de la producción</b> antes de pasar a indefinido. Pule un par de respuestas y la próxima te llevas el fijo.';
@@ -400,7 +485,7 @@
         if (p) return answer(+p.dataset.pick);
         if (e.target.closest('[data-next]')) {
           i++;
-          if (i >= HR_QS.length) return end();
+          if (i >= qs.length) return end();
           return drawQ();
         }
         if (e.target.closest('[data-new]')) return play();
