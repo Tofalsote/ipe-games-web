@@ -21,14 +21,14 @@ y un **minitest**, y un **juego** distinto:
 | 3 · Evaluar y prevenir los riesgos | 🎯 **Matriz de riesgos**: probabilidad × consecuencias (método INSST) y orden de actuación |
 | 4 · Señalización de seguridad | 🚸 **Señales de seguridad**: 17 señales reglamentarias dibujadas (RD 485/1997): di qué tipo son y qué significan, o elige la que pondrías en cada sitio del CPD |
 | 5 · Gestión de la prevención y emergencias | 🚑 **Emergencia**: decisiones Proteger-Avisar-Socorrer en cuatro casos (electrocución, fuego en el SAI, caída, corte) |
-| 6 · El contrato de trabajo | 📜 **¿Qué contrato es?**: modalidades tras la reforma de 2021 |
+| 6 · El contrato de trabajo | 📜 **¿Qué contrato es?**: modalidades tras la reforma de 2021 · 👩‍💼 **La entrevista**: llama a la puerta de RRHH y haz el roleplay de contratación; la cara de la entrevistadora reacciona (amistosa, neutral o negativa) a tus 8 respuestas y, si lo bordas, te ofrecen el contrato indefinido |
 | 7 · Jornada, descansos y permisos | 🗓️ **El cuadrante**: monta turnos legales para cubrir el CPD · ⚖️ **¿Legal o ilegal?** |
 | 8 · Salario, nómina y Seguridad Social | 💶 **Tu nómina**: rellena bases, cotizaciones, IRPF y líquido |
 | 9 · Cambios y fin del contrato | 🧮 **Fin de contrato**: indemnización y finiquito |
 | 10 · Mi proyecto profesional | 🗺️ **Mi DAFO y hoja de ruta**: DAFO personal, objetivos SMART y descarga de la hoja de ruta |
 | Final | 🔐 **Escape room: el CPD cerrado**: cuenta atrás de 2:30 con la sala animada (el fuego se propaga, humo, baliza, sirenas) |
 
-Más: puntos, 8 rangos, 16 logros con forma de acreditación (Recurso preventivo, Delegado de prevención…), botón ↻ Reiniciar en cada juego, glosario, tema claro y oscuro, y Previ, la mascota con casco.
+Más: puntos, 8 rangos, 18 logros con forma de acreditación (Recurso preventivo, Delegado de prevención…), botón ↻ Reiniciar en cada juego, glosario, tema claro y oscuro, y Previ, la mascota con casco.
 
 ## Datos legales
 

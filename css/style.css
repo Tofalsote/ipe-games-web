@@ -4085,3 +4085,61 @@ svg.art .phone { fill: #1c2026; } svg.art .phone-scr { fill: #8ec5ff; filter: dr
 svg.art .notif { fill: #fbfaf6; stroke: #2b3036; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .25)); } svg.art .notif-av { fill: #d93a24; } svg.art .notif-tail { stroke: #fbfaf6; stroke-width: 6; }
 svg.art .vign { pointer-events: none; }
 svg.art .lbl-bg { fill: rgba(10, 16, 32, .75); } svg.art .sign-t { font-size: 8px; }
+
+/* =====================================================================
+   La entrevista de RRHH (unidad 6): despacho con cara que reacciona
+   ===================================================================== */
+.game-hr { display: grid; gap: 12px; }
+
+/* intro: la puerta a la que llamas */
+.hr-door-wrap { display: grid; gap: 16px; justify-items: center; text-align: center; padding: 6px 0 14px; }
+.hr-door-wrap .lead { max-width: 560px; margin: 0; }
+.hr-door { line-height: 0; }
+.hr-door svg { width: min(200px, 54vw); height: auto; }
+.hr-door-t1 { font: 700 12px var(--mono); fill: #ffd24d; letter-spacing: .04em; }
+.hr-door-t2 { font: italic 700 11px var(--serif); fill: #e9e1cf; }
+.hr-door.knock { animation: hrKnock .5s ease; transform-origin: 60% 50%; }
+@keyframes hrKnock { 0%, 100% { transform: translateX(0) rotate(0); } 20% { transform: translate(-3px, 1px) rotate(-1deg); } 45% { transform: translate(3px, 0) rotate(.6deg); } 70% { transform: translate(-2px, 0) rotate(-.4deg); } 85% { transform: translate(2px, 0); } }
+
+/* escena: bocadillo, despacho y estado de ánimo */
+.hr-stage { display: grid; justify-items: center; gap: 9px; }
+.hr-bubble { position: relative; max-width: 480px; margin: 0 auto 6px; background: var(--card); border: var(--b); box-shadow: var(--sh-s); border-radius: 14px; padding: 11px 15px; font: 16px/1.4 var(--serif); }
+.hr-bubble::after { content: ''; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); border: 11px solid transparent; border-top-color: var(--ink); }
+.hr-bubble::before { content: ''; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); border: 8px solid transparent; border-top-color: var(--card); z-index: 1; }
+.hr-face { width: min(360px, 100%); line-height: 0; }
+.hr-face svg { width: 100%; height: auto; display: block; border: var(--b); box-shadow: var(--sh); background: #e7e1d3; border-radius: 6px; }
+.hr-face .hr-poster-t { font: 700 7px var(--mono); fill: #2d5be3; }
+.hr-face .hr-plate-t { font: 700 10px var(--mono); fill: #ffd24d; }
+.hr-mood { margin: 0; font: 700 13px var(--mono); color: var(--muted); }
+.hr-mood.good { color: var(--green); }
+.hr-mood.bad { color: var(--red); }
+
+/* turno y botones de respuesta */
+.hr-dialog { display: grid; gap: 10px; }
+.hr-turn { margin: 0; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.hr-nav { display: flex; justify-content: flex-end; }
+.game-hr .opt.mid { background: var(--hl); }
+.hr-end .btn, .hr-nav .btn { white-space: normal; }
+
+/* la cara reacciona: solo se dibuja el gesto del estado actual */
+.hr-face .brow, .hr-face .mouth, .hr-face .blush { display: none; }
+.hr-face .brow line, .hr-face .brow path { stroke: #5a3a22; stroke-width: 3; stroke-linecap: round; fill: none; }
+.hr-face.m-neutral .brow-neutral, .hr-face.m-neutral .mouth-neutral { display: inline; }
+.hr-face.m-good .brow-good, .hr-face.m-good .mouth-good, .hr-face.m-good .blush { display: inline; }
+.hr-face.m-bad .brow-bad, .hr-face.m-bad .mouth-bad { display: inline; }
+
+/* pantalla de resultado */
+.hr-end { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 18px; align-items: center; border: var(--b); background: var(--card); box-shadow: var(--sh); padding: 16px; }
+.hr-end.fail { background: var(--bad-soft); }
+.hr-end .hr-score { display: inline-block; font: 700 12px var(--mono); color: var(--muted); margin-bottom: 4px; }
+.hr-end b { display: block; font: italic 700 23px/1.2 var(--serif); margin-bottom: 4px; }
+.hr-end p { margin: 6px 0; }
+.hr-recap { font-size: 13px; color: var(--muted); border-top: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); padding-top: 9px; }
+.hr-end .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .hr-end { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .hr-end .hr-face { width: min(240px, 72%); }
+  .hr-end .row-btns { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .hr-door.knock { animation: none; } }

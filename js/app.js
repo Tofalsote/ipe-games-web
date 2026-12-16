@@ -25,7 +25,7 @@
 
   /* rangos: tu trayectoria laboral, del paro a montar tu propia empresa; cada uno con su base legal */
   /* rangos: tu trayectoria laboral, del paro a montar tu propia empresa; cada uno con su base legal.
-     XP máximo: 10 minitest × 40 + 12 juegos × 70 + 17 logros × 25 (+ 100 del logro oculto) = 1765.
+     XP máximo: 10 minitest × 40 + 13 juegos × 70 + 18 logros × 25 (+ 100 del logro oculto) = 1860.
      Umbrales afinados simulando una partida «buena» (2/3 en los minitest, 80 % en los juegos): cada rango
      llega al terminar su unidad y el último al acabarlo todo. La perfección se premia con el logro oculto. */
   const RANKS = [
@@ -38,7 +38,7 @@
     [1100, 'Responsable del equipo IT', '🧑‍💼', 'Poder de dirección', 'Organizas guardias legales, evalúas los riesgos de tu equipo y revisas nóminas.', 'Al dominar nómina, despido y finiquito (unidades 8 y 9)'],
     [1340, 'Fundador de tu empresa IT', '🚀', 'Autoempleo', 'Ahora quien contrata, da de alta en la Seguridad Social y paga las nóminas eres tú.', 'Al completarlo todo: tu proyecto profesional y el escape room final'],
   ];
-  const XP_MAX = 1765;
+  const XP_MAX = 1860;
   /* logros con forma de acreditaciones del mundo laboral: cada uno lleva el documento o la figura real que imita */
   const BADGES = [
     { id: 'ficha', icon: '🪪', name: 'Alta en la Seguridad Social', ref: 'Primer día', how: 'Completa el minitest de una ficha.' },
@@ -51,6 +51,7 @@
     { id: 'pas', icon: '⛑️', name: 'Equipo de primera intervención', ref: 'Plan de emergencia', how: 'Resuelve una emergencia sin ningún error.' },
     { id: 'prl', icon: '🏗️', name: 'Prevención de nivel básico', ref: 'RD 39/1997', how: 'Termina los juegos de prevención: Inspector, Matriz, Señales y Emergencia.' },
     { id: 'contrato', icon: '✍️', name: 'Firma con lupa', ref: 'Art. 15 ET', how: 'Acierta todos los contratos de una partida, trampa incluida.' },
+    { id: 'entrevista', icon: '📝', name: 'Carta de oferta firmada', ref: 'Oferta de empleo', how: 'Supera la entrevista de RRHH y consigue el contrato indefinido.' },
     { id: 'cuadrante', icon: '⏰', name: 'Registro horario impecable', ref: 'Art. 34 ET', how: 'Supera los cuatro niveles del cuadrante.' },
     { id: 'legal', icon: '⚖️', name: 'Inspección de Trabajo', ref: 'ITSS', how: 'Encadena 10 aciertos en ¿Legal o ilegal?' },
     { id: 'nomina', icon: '🧾', name: 'Nómina cuadrada', ref: 'Recibo de salarios', how: 'Rellena una nómina sin ningún error.' },

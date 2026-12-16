@@ -104,6 +104,302 @@
   };
 
   /* =====================================================================
+     5b · LA ENTREVISTA: roleplay en RRHH con cara que reacciona
+     ===================================================================== */
+  /* Escena del despacho con Marta, de RRHH. La clase .m-good / .m-neutral /
+     .m-bad del contenedor decide qué cejas y boca se muestran (el CSS oculta
+     los otros gestos), así la cara reacciona a cada respuesta. */
+  const HR_SCENE =
+    '<svg viewBox="0 0 340 230" preserveAspectRatio="xMidYMid meet">' +
+    /* pared y rodapié */
+    '<rect x="0" y="0" width="340" height="176" fill="#e7e1d3"/>' +
+    '<rect x="0" y="168" width="340" height="9" fill="#d6cdb8"/>' +
+    /* ventana con ciudad */
+    '<rect x="20" y="24" width="96" height="84" rx="4" fill="#cdd3d8" stroke="#9aa3ab" stroke-width="3"/>' +
+    '<rect x="26" y="30" width="84" height="72" fill="#bfe3f5"/>' +
+    '<circle cx="98" cy="46" r="9" fill="#ffd84a"/>' +
+    '<rect x="32" y="66" width="16" height="36" fill="#8fb4cf"/><rect x="52" y="52" width="15" height="50" fill="#a6c6dc"/><rect x="71" y="72" width="18" height="30" fill="#8fb4cf"/><rect x="93" y="60" width="13" height="42" fill="#a6c6dc"/>' +
+    '<line x1="68" y1="30" x2="68" y2="102" stroke="#cdd3d8" stroke-width="4"/><line x1="26" y1="66" x2="110" y2="66" stroke="#cdd3d8" stroke-width="4"/>' +
+    /* cuadro / póster de la empresa */
+    '<rect x="232" y="28" width="82" height="60" rx="3" fill="#fffaf0" stroke="#c7b58e" stroke-width="3"/>' +
+    '<text class="hr-poster-t" x="273" y="43" text-anchor="middle">SISTEMAS DEL SUR</text>' +
+    '<rect x="243" y="62" width="10" height="18" fill="#2d5be3"/><rect x="257" y="54" width="10" height="26" fill="#12804e"/><rect x="271" y="48" width="10" height="32" fill="#ffcd38"/><rect x="285" y="58" width="10" height="22" fill="#d93a24"/>' +
+    /* planta en la esquina */
+    '<path d="M300 152 l30 0 -5 24 -20 0 z" fill="#c2643a" stroke="#7a3a1e" stroke-width="1.5"/>' +
+    '<path d="M315 152 q-16 -18 -6 -36" fill="none" stroke="#2f8f4e" stroke-width="6" stroke-linecap="round"/><path d="M315 152 q16 -16 10 -34" fill="none" stroke="#3aa35e" stroke-width="6" stroke-linecap="round"/><path d="M315 152 q2 -22 0 -40" fill="none" stroke="#2f8f4e" stroke-width="6" stroke-linecap="round"/>' +
+    /* pelo de detrás (sobre los hombros) */
+    '<path class="hair" d="M135 74 q35 -44 70 0 q11 48 4 74 q-39 13 -78 0 q-7 -26 4 -74 z" fill="#6b4423"/>' +
+    /* torso: blazer y blusa */
+    '<path d="M116 177 q2 -46 54 -50 q52 4 54 50 z" fill="#3d5a8a"/>' +
+    '<path d="M150 138 l20 20 20 -20 q8 26 -20 44 q-28 -18 -20 -44 z" fill="#f4f0e6"/>' +
+    '<path d="M151 139 l19 19 -14 6 z" fill="#32517d"/><path d="M189 139 l-19 19 14 6 z" fill="#32517d"/>' +
+    /* cuello y cabeza */
+    '<rect x="161" y="110" width="18" height="24" rx="7" fill="#f2c39a"/>' +
+    '<ellipse cx="138" cy="94" rx="5" ry="7" fill="#f2c39a"/><ellipse cx="202" cy="94" rx="5" ry="7" fill="#f2c39a"/>' +
+    '<ellipse cx="170" cy="92" rx="30" ry="34" fill="#f2c39a"/>' +
+    /* mechones delante y flequillo */
+    '<path class="hair" d="M140 90 q-7 34 1 56 l9 -3 q-7 -26 -2 -50 z" fill="#5f3c22"/>' +
+    '<path class="hair" d="M200 90 q7 34 -1 56 l-9 -3 q7 -26 2 -50 z" fill="#5f3c22"/>' +
+    '<path class="hair" d="M142 82 q6 -30 28 -31 q22 1 28 31 q-14 -15 -28 -15 q-14 0 -28 15 z" fill="#5f3c22"/>' +
+    /* ojos y nariz */
+    '<ellipse cx="158" cy="90" rx="6.5" ry="7.5" fill="#fff"/><ellipse cx="182" cy="90" rx="6.5" ry="7.5" fill="#fff"/>' +
+    '<circle cx="159" cy="91" r="3.2" fill="#2b2622"/><circle cx="183" cy="91" r="3.2" fill="#2b2622"/>' +
+    '<circle cx="160.2" cy="89.6" r="1" fill="#fff"/><circle cx="184.2" cy="89.6" r="1" fill="#fff"/>' +
+    '<path d="M170 92 q-3 9 0 12" fill="none" stroke="#d2a079" stroke-width="2" stroke-linecap="round"/>' +
+    /* sonrojo (solo contenta) */
+    '<g class="blush"><ellipse cx="149" cy="101" rx="5.5" ry="3.2" fill="#e9808f" opacity=".55"/><ellipse cx="191" cy="101" rx="5.5" ry="3.2" fill="#e9808f" opacity=".55"/></g>' +
+    /* cejas: tres gestos */
+    '<g class="brow brow-neutral"><line x1="150" y1="80" x2="166" y2="80"/><line x1="174" y1="80" x2="190" y2="80"/></g>' +
+    '<g class="brow brow-good"><path d="M150 80 q8 -5 16 -1"/><path d="M174 79 q8 -4 16 1"/></g>' +
+    '<g class="brow brow-bad"><line x1="150" y1="77" x2="166" y2="83"/><line x1="174" y1="83" x2="190" y2="77"/></g>' +
+    /* boca: tres gestos */
+    '<path class="mouth mouth-neutral" d="M160 109 q10 3 20 0" fill="none" stroke="#b2485a" stroke-width="3" stroke-linecap="round"/>' +
+    '<path class="mouth mouth-good" d="M156 106 q14 15 28 0 q-14 7 -28 0 z" fill="#b2485a"/>' +
+    '<path class="mouth mouth-bad" d="M158 113 q12 -10 24 0" fill="none" stroke="#b2485a" stroke-width="3" stroke-linecap="round"/>' +
+    /* mesa, placa, portátil, taza y contrato */
+    '<rect x="0" y="166" width="340" height="64" fill="#c49a5e"/>' +
+    '<rect x="0" y="166" width="340" height="5" fill="#d8b074"/>' +
+    '<rect x="0" y="178" width="340" height="52" fill="#a9823f"/>' +
+    '<rect x="196" y="188" width="108" height="20" rx="3" fill="#2b2f36"/>' +
+    '<text class="hr-plate-t" x="250" y="202" text-anchor="middle">Marta · RRHH</text>' +
+    '<g><rect x="40" y="150" width="58" height="34" rx="3" fill="#3d434a" stroke="#2b3036" stroke-width="1.5"/><circle cx="69" cy="167" r="4" fill="#6b737b"/><path d="M34 184 h70 l6 7 h-82 z" fill="#4a515a"/></g>' +
+    '<g><rect x="312" y="186" width="16" height="18" rx="2" fill="#eef4fb" stroke="#6b737b" stroke-width="1.5"/><path d="M328 190 q7 0 7 6 q0 6 -7 6" fill="none" stroke="#6b737b" stroke-width="2"/></g>' +
+    '<g transform="rotate(-5 150 212)"><rect x="118" y="196" width="64" height="34" rx="2" fill="#fbfaf2" stroke="#c7b58e" stroke-width="1.5"/><line x1="125" y1="204" x2="175" y2="204" stroke="#c3b48f" stroke-width="2"/><line x1="125" y1="211" x2="175" y2="211" stroke="#c3b48f" stroke-width="2"/><line x1="125" y1="218" x2="160" y2="218" stroke="#c3b48f" stroke-width="2"/></g>' +
+    '</svg>';
+
+  const HR_DOOR =
+    '<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+    '<rect x="18" y="8" width="164" height="238" rx="4" fill="#8a6a44" stroke="#5e472c" stroke-width="3"/>' +
+    '<rect x="30" y="20" width="140" height="222" rx="3" fill="#a07d4f" stroke="#5e472c" stroke-width="2"/>' +
+    '<rect x="42" y="34" width="116" height="92" rx="3" fill="#b28c59" stroke="#7a5c38" stroke-width="2"/>' +
+    '<rect x="42" y="140" width="116" height="92" rx="3" fill="#b28c59" stroke="#7a5c38" stroke-width="2"/>' +
+    '<rect x="52" y="48" width="96" height="40" rx="3" fill="#2b2f36"/>' +
+    '<text class="hr-door-t1" x="100" y="64" text-anchor="middle">RECURSOS</text>' +
+    '<text class="hr-door-t1" x="100" y="80" text-anchor="middle">HUMANOS</text>' +
+    '<text class="hr-door-t2" x="100" y="104" text-anchor="middle">Sistemas del Sur</text>' +
+    '<circle cx="146" cy="186" r="7" fill="#ffd24d" stroke="#8a6a1e" stroke-width="2"/>' +
+    '</svg>';
+
+  const HR_QS = [
+    {
+      q: 'Encantada, siéntate. Soy Marta, de Recursos Humanos. Cuéntame: ¿por qué te interesa este puesto?',
+      opts: [
+        { t: 'He estudiado ASIR y me motiva empezar en un equipo de sistemas y seguir aprendiendo.', m: 'good', r: '¡Me gusta esa actitud! Buen comienzo.', fb: 'Transmites ganas de aprender y encaje con el puesto: justo lo que se busca en alguien que empieza.' },
+        { t: 'La verdad, necesito un trabajo, el que sea.', m: 'neutral', r: 'Ya… bueno, al menos eres sincero/a.', fb: 'La sinceridad está bien, pero no muestra interés por este puesto en concreto.' },
+        { t: 'Sobre todo por el sueldo. ¿Cuánto pagáis?', m: 'bad', r: 'Hmm. Del sueldo hablamos al final.', fb: 'Preguntar solo por el dinero nada más empezar da mala impresión. El salario se habla, pero no es lo primero.' },
+      ],
+    },
+    {
+      q: 'El puesto es estable, sin fecha de fin. ¿Qué tipo de contrato crees que te corresponde?',
+      opts: [
+        { t: 'Un contrato indefinido: desde la reforma de 2021 es la regla general.', m: 'good', r: 'Exacto. Veo que conoces la reforma de 2021.', fb: 'Correcto. Un puesto estable y sin fecha de fin se cubre con un contrato indefinido, que es ya la regla general.' },
+        { t: 'El que la empresa prefiera, me da igual.', m: 'neutral', r: 'Conviene que sepas qué te toca…', fb: 'Te interesa conocer tus derechos: para un puesto estable lo que corresponde es un indefinido.' },
+        { t: 'Uno temporal de los de antes, de obra o servicio.', m: 'bad', r: 'No, ese contrato ya no existe.', fb: 'El contrato de obra o servicio desapareció con la reforma de 2021. Y un puesto estable no puede ser temporal.' },
+      ],
+    },
+    {
+      q: 'Imagina que en vez de fijo fuese para reforzar el equipo durante un pico de trabajo de 4 meses. ¿Qué contrato sería?',
+      opts: [
+        { t: 'Un temporal por circunstancias de la producción: necesita una causa, como ese pico.', m: 'good', r: 'Muy bien. Hay que justificar la causa.', fb: 'Eso es: el temporal solo vale con una causa concreta. Un aumento ocasional de trabajo es «por circunstancias de la producción».' },
+        { t: 'Un temporal normal, sin más.', m: 'neutral', r: 'Ya no existe el «temporal sin más».', fb: 'Desde 2021 el temporal debe indicar su causa: circunstancias de la producción o sustitución.' },
+        { t: 'Un contrato en prácticas.', m: 'bad', r: 'No, eso es otra cosa distinta.', fb: 'El de práctica profesional es un contrato formativo, para estrenar el título, no para cubrir un pico de trabajo.' },
+      ],
+    },
+    {
+      q: 'Otra situación: una compañera se coge el permiso por nacimiento y hay que cubrir su puesto mientras vuelve. ¿Qué contrato encaja?',
+      opts: [
+        { t: 'Un contrato de sustitución, mientras ella conserva el derecho a su puesto.', m: 'good', r: 'Correcto, es exactamente ese.', fb: 'La sustitución sirve para cubrir a alguien con derecho a reserva del puesto (baja, permiso por nacimiento…).' },
+        { t: 'Un indefinido y ya veremos cuando vuelva.', m: 'neutral', r: 'No, su plaza está reservada.', fb: 'Si su puesto está reservado, lo propio es una sustitución, no ocupar su plaza de forma fija.' },
+        { t: 'Un fijo-discontinuo.', m: 'bad', r: 'No, ese es para otra cosa.', fb: 'El fijo-discontinuo es para trabajos de temporada que se repiten, no para cubrir una baja puntual.' },
+      ],
+    },
+    {
+      q: 'Por curiosidad, para ver cómo andas de contratos: ¿cuándo se usa un contrato fijo-discontinuo?',
+      opts: [
+        { t: 'Para trabajos de temporada o intermitentes que se repiten, como el soporte extra de cada campaña.', m: 'good', r: '¡Perfecto! Lo has clavado.', fb: 'Exacto: el fijo-discontinuo es un indefinido para trabajo que se repite por temporadas (es fijo, aunque no trabaje todo el año).' },
+        { t: 'Para cualquier trabajo que dure poco tiempo.', m: 'neutral', r: 'No es por durar poco, ojo.', fb: 'No es por ser corto, sino por repetirse por temporadas. Y además es indefinido, no temporal.' },
+        { t: 'Es lo mismo que estar en prácticas.', m: 'bad', r: 'No, no tiene nada que ver.', fb: 'El fijo-discontinuo es indefinido; las prácticas son un contrato formativo totalmente distinto.' },
+      ],
+    },
+    {
+      q: 'El contrato llevará un periodo de prueba. ¿Sabes qué significa eso?',
+      opts: [
+        { t: 'Que durante un tiempo cualquiera de los dos puede terminarlo sin indemnización; para técnicos titulados, hasta 6 meses.', m: 'good', r: 'Veo que te has leído el Estatuto. Bien.', fb: 'Correcto (art. 14 ET): hasta 6 meses para técnicos titulados, 2 para el resto. Durante ese tiempo cobras con normalidad.' },
+        { t: 'Que estoy a prueba y me pueden echar cuando quieran, para siempre.', m: 'neutral', r: 'Solo durante la prueba, no siempre.', fb: 'El desistimiento libre es solo durante el periodo de prueba, que tiene un límite de tiempo; luego ya no.' },
+        { t: 'Que trabajo gratis esos primeros meses.', m: 'bad', r: '¿Gratis? No, nada de eso.', fb: 'En el periodo de prueba cobras tu salario con total normalidad. No es trabajo gratis.' },
+      ],
+    },
+    {
+      q: '¿Tienes algún inconveniente con el horario y los permisos?',
+      opts: [
+        { t: 'Ninguno: cumpliré mi jornada, y sé que tengo derecho a mis descansos y permisos.', m: 'good', r: 'Me gusta: compromiso y derechos.', fb: 'Buena respuesta: muestras compromiso y a la vez conoces tus derechos. Las dos cosas suman.' },
+        { t: 'Me adapto a lo que haga falta, aunque sean muchas horas extra gratis.', m: 'neutral', r: 'Las horas extra no son gratis…', fb: 'La flexibilidad está bien, pero las horas extra se pagan o se compensan con descanso: nunca son gratis.' },
+        { t: 'Que no pienso madrugar ni quedarme ni un minuto de más, nunca.', m: 'bad', r: 'Esa rigidez no ayuda mucho.', fb: 'Marcar rigidez absoluta desde el primer día da mala imagen. Tus derechos se defienden sin cerrarte en banda.' },
+      ],
+    },
+    {
+      q: 'Última cosa. Cuando firmes el contrato, ¿qué esperas de la empresa?',
+      opts: [
+        { t: 'Que me dé de alta en la Seguridad Social y me entregue el contrato por escrito y mis nóminas cada mes.', m: 'good', r: 'Perfecto. Así trabajamos aquí.', fb: 'Correcto: alta en la Seguridad Social, contrato por escrito (obligatorio en muchos casos) y recibo de salarios cada mes.' },
+        { t: 'Que me paguen a final de mes y ya está.', m: 'neutral', r: 'El sueldo… y algo más.', fb: 'El sueldo sí, pero también el alta en la Seguridad Social y tu nómina: son derechos tuyos, no un favor.' },
+        { t: 'Me da igual el papeleo; si hace falta, cobro en negro.', m: 'bad', r: '¿En negro? Aquí jamás.', fb: 'Cobrar en negro es ilegal y te deja sin cotización ni derechos (paro, baja, jubilación). Nunca lo aceptes.' },
+      ],
+    },
+  ];
+  const HR_CAP = { ask: 'Marta te escucha…', good: '😊 Buena impresión', neutral: '😐 Lo va anotando', bad: '😦 No le ha gustado' };
+  const HR_RECAP =
+    '<p class="hr-recap"><b>Los 4 contratos de la España de hoy:</b> Indefinido (fijo; incluye el fijo-discontinuo) · Temporal (por circunstancias de la producción o de sustitución) · Formativos (en alternancia o de práctica profesional). El de obra o servicio ya no existe.</p>';
+
+  GAMES.entrevista = {
+    title: 'La entrevista',
+    icon: '👩‍💼',
+    tag: 'Roleplay en RRHH: consigue tu contrato',
+    mount(root, api) {
+      let i = 0;
+      let score = 0;
+      let answered = false;
+      let curOpts = [];
+      let timer = null;
+      let faceEl, bubbleEl, moodEl, dlgEl, pipsEl;
+
+      function clearTimer() {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      }
+
+      function door() {
+        clearTimer();
+        root.innerHTML =
+          '<div class="hr-door-wrap">' +
+          '<p class="lead">Has solicitado el puesto de <b>técnico/a de sistemas</b> en <b>Sistemas del Sur</b>. Te recibe <b>Marta</b>, de Recursos Humanos. Responde como lo harías de verdad: su cara te dirá si vas bien.</p>' +
+          `<div class="hr-door" id="hrDoor">${HR_DOOR}</div>` +
+          '<button type="button" class="btn primary big" data-knock>🚪 Llamar a la puerta</button>' +
+          '</div>';
+        api.say('Llama a la puerta y entra con seguridad. Son 8 preguntas fáciles.', '');
+      }
+
+      function play() {
+        clearTimer();
+        i = 0;
+        score = 0;
+        answered = false;
+        root.innerHTML =
+          '<div class="game-hr">' +
+          '<div class="pips" id="hrPips"></div>' +
+          '<div class="hr-stage">' +
+          '<p class="hr-bubble" id="hrBubble"></p>' +
+          `<div class="hr-face m-neutral" id="hrFace" role="img" aria-label="Marta, de Recursos Humanos, en su despacho">${HR_SCENE}</div>` +
+          '<p class="hr-mood" id="hrMood"></p>' +
+          '</div>' +
+          '<div class="hr-dialog" id="hrDlg"></div>' +
+          '</div>';
+        faceEl = root.querySelector('#hrFace');
+        bubbleEl = root.querySelector('#hrBubble');
+        moodEl = root.querySelector('#hrMood');
+        dlgEl = root.querySelector('#hrDlg');
+        pipsEl = root.querySelector('#hrPips');
+        drawQ();
+      }
+
+      function setFace(m, cap) {
+        faceEl.className = 'hr-face m-' + m;
+        moodEl.className = 'hr-mood' + (m === 'good' ? ' good' : m === 'bad' ? ' bad' : '');
+        moodEl.textContent = cap;
+      }
+
+      function drawQ() {
+        answered = false;
+        const q = HR_QS[i];
+        curOpts = shuffle(q.opts);
+        pipsEl.innerHTML = HR_QS.map((x, k) => `<i class="${k < i ? 'ok' : k === i ? 'now' : ''}"></i>`).join('');
+        setFace('neutral', HR_CAP.ask);
+        bubbleEl.textContent = 'Marta: ' + q.q;
+        dlgEl.innerHTML =
+          `<p class="hr-turn">Pregunta ${i + 1} de ${HR_QS.length} · ¿qué respondes?</p>` +
+          '<div class="opts">' +
+          curOpts.map((o, j) => `<button type="button" class="opt" data-pick="${j}">${esc(o.t)}</button>`).join('') +
+          '</div>';
+      }
+
+      function answer(j) {
+        if (answered) return;
+        answered = true;
+        const o = curOpts[j];
+        score += o.m === 'good' ? 2 : o.m === 'neutral' ? 1 : 0;
+        setFace(o.m, HR_CAP[o.m]);
+        bubbleEl.textContent = 'Marta: ' + o.r;
+        api.say(o.m === 'good' ? '¡Bien respondido!' : o.m === 'bad' ? 'Cuidado con esa respuesta.' : 'Vas bien, pero afina.', o.m === 'good' ? 'happy' : o.m === 'bad' ? 'oops' : '');
+        dlgEl.querySelectorAll('.opt').forEach((b, k) => {
+          b.disabled = true;
+          if (k === j) b.classList.add(o.m === 'good' ? 'ok' : o.m === 'bad' ? 'bad' : 'mid');
+        });
+        const fb = document.createElement('p');
+        fb.className = 'fb ' + (o.m === 'good' ? 'ok' : o.m === 'bad' ? 'bad' : '');
+        fb.textContent = o.fb;
+        dlgEl.appendChild(fb);
+        const nav = document.createElement('div');
+        nav.className = 'hr-nav';
+        nav.innerHTML = `<button type="button" class="btn primary" data-next>${i + 1 < HR_QS.length ? 'Siguiente →' : 'Ver el resultado →'}</button>`;
+        dlgEl.appendChild(nav);
+      }
+
+      function end() {
+        clearTimer();
+        const max = HR_QS.length * 2;
+        const pct = Math.round((score / max) * 100);
+        let mood, title, body;
+        if (score >= 14) {
+          mood = 'good';
+          title = '🎉 ¡Contratado/a con contrato indefinido!';
+          body = 'Marta te ofrece un <b>contrato indefinido</b> a jornada completa. Has demostrado que conoces los tipos de contrato y tus derechos: justo lo que busca la empresa.';
+          api.award('entrevista');
+          api.confetti(120);
+        } else if (score >= 9) {
+          mood = 'neutral';
+          title = 'Te ofrecen el puesto… para empezar';
+          body = 'Marta te ofrece el puesto, pero con un <b>contrato temporal por circunstancias de la producción</b> para ver cómo encajas. Repasa los tipos de contrato y vuelve a por el indefinido.';
+        } else {
+          mood = 'bad';
+          title = 'Marta dice que ya te llamará…';
+          body = 'La entrevista no ha ido bien: fallas en los tipos de contrato o en la actitud. Repasa la ficha de la unidad 6 y tus derechos básicos, y vuelve a intentarlo.';
+        }
+        root.innerHTML =
+          `<div class="hr-end${pct < 55 ? ' fail' : ''}">` +
+          `<div class="hr-face m-${mood}">${HR_SCENE}</div>` +
+          `<div><span class="hr-score">${score}/${max} · ${pct}%</span><b>${title}</b><p>${body}</p>${HR_RECAP}` +
+          '<div class="row-btns"><button type="button" class="btn primary" data-new>↻ Otra entrevista</button></div></div>' +
+          '</div>';
+        api.done(pct, mood === 'good' ? '¡Enhorabuena, contratado/a!' : mood === 'neutral' ? 'Casi. Repasa los contratos y lo clavas.' : 'Repasa la ficha 6 y a por otra entrevista.');
+      }
+
+      root.addEventListener('click', (e) => {
+        const knock = e.target.closest('[data-knock]');
+        if (knock) {
+          const d = root.querySelector('#hrDoor');
+          if (d) d.classList.add('knock');
+          api.say('Toc, toc… «¡Adelante!»', '');
+          clearTimer();
+          timer = setTimeout(play, 520);
+          return;
+        }
+        const p = e.target.closest('[data-pick]');
+        if (p) return answer(+p.dataset.pick);
+        if (e.target.closest('[data-next]')) {
+          i++;
+          if (i >= HR_QS.length) return end();
+          return drawQ();
+        }
+        if (e.target.closest('[data-new]')) return play();
+      });
+
+      api.onLeave(clearTimer);
+      door();
+    },
+  };
+
+  /* =====================================================================
      6a · EL CUADRANTE: turnos legales para cubrir el CPD
      ===================================================================== */
   const DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];

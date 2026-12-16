@@ -246,7 +246,7 @@
           { q: 'Periodo de prueba máximo para un técnico titulado (sin convenio que diga otra cosa):', opts: ['1 mes', '2 meses', '6 meses'], a: 2, why: 'El art. 14 ET fija hasta 6 meses para técnicos titulados y 2 meses para el resto.' },
         ],
       },
-      games: ['contrato'],
+      games: ['contrato', 'entrevista'],
     },
     {
       id: 'u6',
