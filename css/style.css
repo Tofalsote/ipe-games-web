@@ -4122,11 +4122,10 @@ svg.art .lbl-bg { fill: rgba(10, 16, 32, .75); } svg.art .sign-t { font-size: 8p
 .hr-end .btn, .hr-nav .btn { white-space: normal; }
 
 /* la cara reacciona: solo se dibuja el gesto del estado actual */
-.hr-face .brow, .hr-face .mouth, .hr-face .blush { display: none; }
-.hr-face .brow line, .hr-face .brow path { stroke: #5a3a22; stroke-width: 3; stroke-linecap: round; fill: none; }
+.hr-face .brow, .hr-face .mouth, .hr-face .blush, .hr-face .eyelid { display: none; }
 .hr-face.m-neutral .brow-neutral, .hr-face.m-neutral .mouth-neutral { display: inline; }
-.hr-face.m-good .brow-good, .hr-face.m-good .mouth-good, .hr-face.m-good .blush { display: inline; }
-.hr-face.m-bad .brow-bad, .hr-face.m-bad .mouth-bad { display: inline; }
+.hr-face.m-good .brow-good, .hr-face.m-good .mouth-good, .hr-face.m-good .blush, .hr-face.m-good .eyelid-good { display: inline; }
+.hr-face.m-bad .brow-bad, .hr-face.m-bad .mouth-bad, .hr-face.m-bad .eyelid-bad { display: inline; }
 
 /* pantalla de resultado */
 .hr-end { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 18px; align-items: center; border: var(--b); background: var(--card); box-shadow: var(--sh); padding: 16px; }
